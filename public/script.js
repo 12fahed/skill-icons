@@ -1,6 +1,6 @@
 // Links use the address this page is served from. When testing on your own
 // machine they use the public address instead.
-const PUBLIC_URL = "https://skill-icons.vercel.app";
+const PUBLIC_URL = "https://skill-icons-free.vercel.app";
 const BASE = ["localhost", "127.0.0.1"].includes(location.hostname) ? PUBLIC_URL : location.origin;
 const MAX_ICONS = 100;
 

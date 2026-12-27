@@ -18,7 +18,23 @@ This repo holds 2172 SVG files, including theme variants. I host my own copy so 
 
 It is a standalone copy of [LelouchFR/skill-icons](https://github.com/LelouchFR/skill-icons), an enhanced version of the original [tandpfun/skill-icons](https://github.com/tandpfun/skill-icons).
 
-## Usage
+## Combined image
+
+Use the [icon builder](https://skill-icons-free.vercel.app) to pick icons and copy one link that shows them all in a single SVG:
+
+```md
+![My skills](https://skill-icons-free.vercel.app/api/icons?i=python,golang,docker)
+```
+
+![My skills](https://skill-icons-free.vercel.app/api/icons?i=python,golang,docker)
+
+| Option | What it does |
+|---|---|
+| `i` | Icon names, separated by commas (up to 100) |
+| `theme` | `auto` (default), `light` or `dark` |
+| `perline` | Icons per line, from 1 to 50 (default 15) |
+
+## Single icons
 
 Browse [`assets/`](./assets) to find an icon. File names are lowercase.
 

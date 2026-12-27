@@ -45,6 +45,17 @@ header { margin-bottom: 32px; }
 header p { margin-top: 6px; color: var(--muted); }
 footer { margin-top: 48px; }
 a { color: inherit; }
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.github:hover { background: var(--sunken); }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 
