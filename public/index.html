@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Icons</title>
+  <meta name="description" content="Pick tech logos and get one image link for your README or website.">
+  <link rel="icon" href="/assets/svg-auto.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Skill Icons</h1>
+    <p>Pick your icons, then copy one link for your README or website.</p>
+  </header>
+
+  <main>
+    <section class="picker" aria-label="Icons">
+      <input id="search" type="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off" spellcheck="false">
+      <div id="grid" class="grid"></div>
+      <p id="message" class="muted" role="status">Loading icons…</p>
+    </section>
+
+    <aside class="result" aria-label="Your image">
+      <div class="row">
+        <h2>Your image</h2>
+        <button id="clear" class="link" type="button" hidden>Clear</button>
+      </div>
+
+      <div class="preview">
+        <img id="preview" alt="Preview of your combined image" hidden>
+        <p id="empty" class="muted">Choose an icon to start.</p>
+      </div>
+
+      <div id="selected-area" hidden>
+        <ul id="selected" class="selected" aria-label="Selected icons"></ul>
+        <p class="muted small">Drag to reorder, or use the arrow keys. Click to remove.</p>
+      </div>
+
+      <div class="options">
+        <label>Theme
+          <select id="theme">
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label>Icons per line
+          <input id="perline" type="number" min="1" max="50" value="15">
+        </label>
+      </div>
+
+      <div id="output" hidden>
+        <div class="row">
+          <div class="tabs" role="group" aria-label="Format">
+            <button type="button" data-format="url" aria-pressed="true">URL</button>
+            <button type="button" data-format="markdown" aria-pressed="false">Markdown</button>
+            <button type="button" data-format="html" aria-pressed="false">HTML</button>
+          </div>
+          <button id="copy" class="primary" type="button">Copy</button>
+        </div>
+        <pre><code id="code" tabindex="0"></code></pre>
+        <p id="hint" class="muted small"></p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="muted small">
+    Icons by <a href="https://github.com/tandpfun/skill-icons">tandpfun</a>,
+    <a href="https://github.com/LelouchFR/skill-icons">LelouchFR</a> and their contributors.
+    <a href="https://github.com/12fahed/skill-icons">Source</a>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

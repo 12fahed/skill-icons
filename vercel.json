@@ -1,10 +1,14 @@
 {
-    "trailingSlash": false,
-    "rewrites": [
-      {
-        "source": "/api(.*)",
-        "destination": "/api/index.go"
-      }
-    ]
-  }
-  
+  "framework": null,
+  "buildCommand": "cp -r assets public/",
+  "outputDirectory": "public",
+  "functions": {
+    "api/icons.js": { "includeFiles": "assets/**" }
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
+  ]
+}

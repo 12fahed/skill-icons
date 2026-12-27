@@ -1,3 +1,6 @@
 .vercel
 .DS_Store
 .idea
+
+# Copied from assets/ when Vercel builds the site
+public/assets/
