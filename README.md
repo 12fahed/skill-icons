@@ -14,7 +14,7 @@ SVG tech logos for GitHub profiles and project READMEs, with light and dark vers
 
 ## About
 
-This repo holds 2172 SVG files, including theme variants. I host my own copy so that the icon links in my READMEs keep working if another repo or service changes or goes away.
+This repo holds 2175 SVG files, including theme variants. I host my own copy so that the icon links in my READMEs keep working if another repo or service changes or goes away.
 
 It is a standalone copy of [LelouchFR/skill-icons](https://github.com/LelouchFR/skill-icons), an enhanced version of the original [tandpfun/skill-icons](https://github.com/tandpfun/skill-icons).
 
