@@ -28,13 +28,14 @@ function snippet() {
   const theme = $("theme").value;
   const url = BASE + query(theme);
   if (format === "url") return url;
-  if (format === "markdown") return `![My skills](${url})`;
-  if (theme !== "auto") return `<div>\n  <img src="${url}" alt="My skills">\n</div>`;
+  const alt = selected.join(", ");
+  if (format === "markdown") return `![${alt}](${url})`;
+  if (theme !== "auto") return `<div>\n  <img src="${url}" alt="${alt}">\n</div>`;
   return [
     "<div>",
     "  <picture>",
     `    <source media="(prefers-color-scheme: dark)" srcset="${BASE + query("dark")}">`,
-    `    <img src="${BASE + query("light")}" alt="My skills">`,
+    `    <img src="${BASE + query("light")}" alt="${alt}">`,
     "  </picture>",
     "</div>",
   ].join("\n");
