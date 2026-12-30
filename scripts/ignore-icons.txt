@@ -1,0 +1,2 @@
+# Icons that the nightly sync must not add, one name per line.
+# Use the plain name in lowercase: "spotify", not "Spotify-Dark.svg".

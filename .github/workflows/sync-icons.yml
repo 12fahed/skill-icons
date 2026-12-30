@@ -1,0 +1,65 @@
+name: Sync icons
+
+on:
+  schedule:
+    - cron: "30 18 * * *" # 18:30 UTC is midnight in India
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-icons
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: sync-icons
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Look for new icons
+        run: |
+          node scripts/sync-icons.js "$RUNNER_TEMP/summary.md"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the pull request
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new icons."
+            exit 0
+          fi
+
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "$bot"
+          git switch -c "$BRANCH"
+          git add assets README.md
+          git commit -m "Add new upstream icons"
+
+          pr="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+
+          if git fetch --depth=1 origin "$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null; then
+            if [ -n "$pr" ] && [ "$(git log -1 --format=%ae "origin/$BRANCH")" != "$bot" ]; then
+              echo "::notice::Pull request #$pr has manual changes, so it was left alone."
+              exit 0
+            fi
+            if [ -n "$pr" ] && git diff --quiet HEAD "origin/$BRANCH"; then
+              echo "Pull request #$pr is up to date."
+              exit 0
+            fi
+          fi
+
+          git push --force origin "$BRANCH"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --head "$BRANCH" --base main --title "Add new upstream icons" --body-file "$RUNNER_TEMP/summary.md"
+          fi

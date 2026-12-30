@@ -148,21 +148,23 @@ function combine(iconNames, theme, perLine) {
 module.exports = (req, res) => {
   const query = new URL(req.url, "http://localhost").searchParams;
 
-  const send = (status, type, body) => {
+  // Vercel's CDN keeps good responses until the next deployment, so repeat views
+  // of a README do not run this function. browserSeconds is how long a browser may
+  // reuse its own copy without asking.
+  const send = (status, type, body, browserSeconds = 86400) => {
     res.statusCode = status;
     res.setHeader("Content-Type", `${type}; charset=utf-8`);
-    // Vercel's CDN keeps good responses until the next deployment, so repeat
-    // views of a README do not run this function.
     res.setHeader(
       "Cache-Control",
-      status === 200 ? "public, max-age=86400, s-maxage=31536000" : "no-store"
+      status === 200 ? `public, max-age=${browserSeconds}, s-maxage=31536000` : "no-store"
     );
     res.end(body);
   };
   const fail = (status, message) => send(status, "text/plain", message);
 
   if (!query.has("i")) {
-    return send(200, "application/json", JSON.stringify({ icons: names, themed, aliases: ALIASES }));
+    // 0: the page always asks for the current list, so new icons show at once.
+    return send(200, "application/json", JSON.stringify({ icons: names, themed, aliases: ALIASES }), 0);
   }
 
   const theme = query.get("theme") || "auto";
@@ -186,3 +188,7 @@ module.exports = (req, res) => {
   res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'");
   return send(200, "image/svg+xml", svg);
 };
+
+// Used by scripts/sync-icons.js
+module.exports.ALIASES = ALIASES;
+module.exports.isolate = isolate;
